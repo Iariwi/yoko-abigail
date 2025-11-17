@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>YOKO</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #dialog {
+      background: #f5f5f5;
+      min-width: 340px;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .7);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    #dialog-header {
+      background: #e5e5e5;
+      padding: 6px 10px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #c0c0c0;
+    }
+
+    #dialog-title {
+      font-weight: bold;
+    }
+
+    #dialog-close {
+      cursor: pointer;
+      padding: 0 6px;
+      font-size: 14px;
+    }
+
+    #dialog-body {
+      padding: 24px 30px;
+      font-size: 18px;
+      color: #111;
+      text-align: center;
+    }
+
+    #dialog-footer {
+      padding: 10px 16px;
+      border-top: 1px solid #c0c0c0;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      min-width: 70px;
+      padding: 4px 16px;
+      font-size: 14px;
+      border-radius: 3px;
+      border: 1px solid #8c8c8c;
+      background: #e1e1e1;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="dialog">
+    <div id="dialog-header">
+      <span id="dialog-title">YOKO</span>
+      <span id="dialog-close" onclick="cerrarDialogo()">✕</span>
+    </div>
+
+    <div id="dialog-body"></div>
+
+    <div id="dialog-footer">
+      <button onclick="siguienteLinea()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    const lineas = [
+      "prefiero",
+      "tus LABIOS",
+      "A cualquier premio",
+      "Prefiero tu boca",
+      "Que un Número 1",
+      "Como llegué a ser",
+      "Tu REY",
+      "Eso'e un misterio",
+      "Un atardecer contigo",
+      "No lo cambio",
+      "Por NINGUNO",
+      "Si tu me quisiste",
+      "Cuando ni yo",
+      "me quería",
+      "QUE TÚ ME QUISISTE",
+      "CUANDO NI YO ME QUERÍA"
+    ];
+
+    let indice = 0;
+    const texto = document.getElementById("dialog-body");
+    const dialog = document.getElementById("dialog");
+
+    function mostrarLinea(i) {
+      texto.textContent = lineas[i];
+    }
+
+    function siguienteLinea() {
+      indice++;
+      if (indice >= lineas.length) {
+        // Se termina todo: ocultamos la ventana
+        dialog.style.display = "none";
+        return;
+      }
+      mostrarLinea(indice);
+    }
+
+    function cerrarDialogo() {
+      dialog.style.display = "none";
+    }
+
+    // Mostrar la primera línea al inicio
+    mostrarLinea(indice);
+  </script>
+
+</body>
+</html>
